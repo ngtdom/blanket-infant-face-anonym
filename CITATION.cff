@@ -1,0 +1,33 @@
+# CITATION.cff file for BLANKET: Anonymizing Faces in Infant Video Recordings
+# This file provides metadata for the software and its preferred citation format.
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+- family-names: Hadera
+  given-names: Ditmar
+- family-names: Cech
+  given-names: Jan
+- family-names: Purkrabek
+  given-names: Miroslav
+- family-names: Hoffmann
+  given-names: Matej
+title: "BLANKET: Anonymizing Faces in Infant Video Recordings"
+version: 1.0.0
+date-released: 2025-06-20
+preferred-citation:
+  type: conference-paper
+  authors:
+  - family-names: Hadera
+    given-names: Ditmar
+  - family-names: Cech
+    given-names: Jan
+  - family-names: Purkrabek
+    given-names: Miroslav
+  - family-names: Hoffmann
+    given-names: Matej
+  collection-title: "2025 IEEE International Conference on Development and Learning (ICDL)"
+  month: 9
+  start: 1 # First page number
+  end: 8 # Last page number
+  title: "BLANKET: Anonymizing Faces in Infant Video Recordings"
+  year: 2025
