@@ -23,5 +23,5 @@ iou_filter: true
 iou_threshold: 0.6
 
 execution_providers:
-  - CoreMLExecutionProvider
-  - CPUExecutionProvider
+  - coreml
+  - cpu
