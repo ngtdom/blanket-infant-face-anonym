@@ -88,6 +88,10 @@ source .venv/bin/activate
 python run_video.py data/000071_segment.mp4 
 
 ```
+ To use existing identity run:
+```
+uv run python run_video.py data/000071_segment.mp4 --identity ./data/baby4.png
+```
 
 This will process all images in your input folder, apply face detection and three anonymization methods (black box, pixelation, gaussian blur), and save composite results to your output folder.
 
