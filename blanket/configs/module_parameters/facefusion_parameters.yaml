@@ -24,4 +24,5 @@ iou_threshold: 0.6
 
 execution_providers:
   - coreml
+  - cuda
   - cpu

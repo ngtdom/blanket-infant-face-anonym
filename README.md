@@ -57,7 +57,11 @@ pip install -e .
 # if using uv
 uv sync
 ```
-
+**GPU acceleration**
+- **macOS (Apple Silicon)**: Uses CoreML by default for GPU acceleration
+- **NVIDIA GPU**: Requires cuDNN(https://developer.nvidia.com/cudnn) to be installed for onnxruntime-gpu support
+  - on Ubuntu can be installed via `apt install cudnn`
+  
 **Pre-trained models**
 
 * YOLOv11L-face - [download from Ultralytics](https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov11l-face.pt)

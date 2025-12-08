@@ -39,7 +39,9 @@ dependencies = [
 
     # FaceFusion dependencies
     "onnx>=1.16.0",
-    "onnxruntime>=1.16.0",
+    "onnxruntime-gpu>=1.16.0; sys_platform == 'linux'",
+    "onnxruntime>=1.16.0; sys_platform != 'linux'",
+    "ml-dtypes>=0.5.0",
     "tqdm>=4.65.0",
     "scipy>=1.10.0",
 
