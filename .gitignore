@@ -174,3 +174,7 @@ cython_debug/
 *.MOV
 *.AVI
 *.MKV
+
+models/huggingface/
+# notes and temp files
+dev_notes/
