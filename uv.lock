@@ -87,7 +87,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "scipy", specifier = ">=1.10.0" },
     { name = "setuptools", specifier = ">=65.0.0" },
-    { name = "spiga", specifier = ">=0.0.6" },
+    { name = "spiga", git = "https://github.com/andresprados/SPIGA.git" },
     { name = "torch", specifier = ">=2.0.0" },
     { name = "torchvision", specifier = ">=0.15.0" },
     { name = "tqdm", specifier = ">=4.65.0" },
@@ -2872,7 +2872,7 @@ wheels = [
 [[package]]
 name = "spiga"
 version = "0.0.6"
-source = { registry = "https://pypi.org/simple" }
+source = { git = "https://github.com/andresprados/SPIGA.git#656f90a76a6800e6091bbce519550e86e04cf17f" }
 dependencies = [
     { name = "matplotlib", version = "3.9.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "matplotlib", version = "3.10.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
@@ -2891,9 +2891,6 @@ dependencies = [
     { name = "torchaudio", version = "2.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
     { name = "torchvision", version = "0.23.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "torchvision", version = "0.24.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a7/02/a52d7238690c6b28e0ba85b94fa6d456e6bbe3d30e22a37504f5d7fcc81f/spiga-0.0.6-py3-none-any.whl", hash = "sha256:d098fc4097bc353ad514f5686bc87d8b01f83e6edbe36f9a2a0505afc994304e", size = 95167, upload-time = "2023-02-20T20:06:37.006Z" },
 ]
 
 [[package]]

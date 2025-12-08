@@ -34,7 +34,7 @@ dependencies = [
 
     # Face detection/tracking
     "ultralytics>=8.0.0",
-    "spiga>=0.0.6",
+    "spiga @ git+https://github.com/andresprados/SPIGA.git",
     "setuptools>=65.0.0",
 
     # FaceFusion dependencies
