@@ -34,7 +34,14 @@ class SDRefiner:
             self.refiner_model_id,
             torch_dtype=torch.float32 if self.use_fp32 else torch.float16,
         )
-        self.refiner_pipe = self.refiner_pipe.to(self.device)
+
+        #  cpu offload for CUDA to save memory
+        if self.device == "cuda":
+            self.refiner_pipe.enable_sequential_cpu_offload()
+            self.refiner_pipe.enable_attention_slicing(1)
+            self.refiner_pipe.enable_vae_slicing()
+        else:
+            self.refiner_pipe = self.refiner_pipe.to(self.device)
 
     def unload(self):
         if self.refiner_pipe is not None:

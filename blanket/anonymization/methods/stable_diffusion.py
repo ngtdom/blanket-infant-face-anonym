@@ -91,10 +91,13 @@ class StableDiffusionAnonymizer:
                 torch_dtype=torch.float16 if self.device == "cuda" else torch.float32
             )
 
-        self._pipeline = self._pipeline.to(self.device)
-
+        #  sequential cpu offload for maximum memory efficiency on CUDA
         if self.device == "cuda":
-            self._pipeline.enable_model_cpu_offload()
+            self._pipeline.enable_sequential_cpu_offload()
+            self._pipeline.enable_attention_slicing(1)
+            self._pipeline.enable_vae_slicing()
+        else:
+            self._pipeline = self._pipeline.to(self.device)
 
         if self.use_refiner:
             self._refiner = SDRefiner(

@@ -3,6 +3,8 @@ import numpy as np
 from pathlib import Path
 from PIL import Image
 import yaml
+import torch
+import gc
 
 from blanket.anonymization.methods.stable_diffusion import StableDiffusionAnonymizer
 from blanket.core.detectors.detector_factory import DetectorFactory
@@ -36,6 +38,13 @@ def generate_synthetic_identity(image, output_dir, device=None, identity_config_
     face_landmarks = landmarks_detection.landmarks
 
     orig_h, orig_w = image.shape[:2]
+
+    # free memory
+    del face_detector
+    del landmarks_detector
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     anonymizer = StableDiffusionAnonymizer(config_path=identity_config_path, device=device)
 
