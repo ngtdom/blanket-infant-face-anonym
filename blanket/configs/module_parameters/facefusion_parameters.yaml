@@ -2,7 +2,7 @@ face_detector_score: 0.5
 face_landmarker_score: 0.5
 max_faces: 1
 
-face_swapper_model: inswapper_128_fp16
+face_swapper_model: inswapper_128
 
 enable_face_enhancer: true
 face_enhancer_model: gfpgan_1.4
