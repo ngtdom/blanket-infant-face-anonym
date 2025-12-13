@@ -161,7 +161,17 @@ class VideoPipeline:
 
             except Exception as e:
                 print(f"  Warning: Failed to process frame {frame_count}: {e}")
-                fallback_frame = last_successful_frame if last_successful_frame is not None else frame
+                if self.debug and hasattr(e, 'debug_image') and e.debug_image is not None:
+                    debug_path = self.debug_frames_dir / f"debug_{frame_count:06d}.jpg"
+                    cv2.imwrite(str(debug_path), e.debug_image)
+
+                if last_successful_frame is not None:
+                    fallback_frame = last_successful_frame
+                else:
+                    # first frame detection fail fallback
+                    fallback_frame = np.zeros_like(frame)
+                    print(f"    Using black frame (no face detected yet)")
+
                 out.write(fallback_frame)
 
                 if self.save_frames:

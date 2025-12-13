@@ -10,6 +10,12 @@ from facefusion.processors.modules.face_swapper import core as face_swapper
 from facefusion.processors.modules.face_enhancer import core as face_enhancer
 
 
+class IoUFilterException(RuntimeError):
+    def __init__(self, message, debug_image=None):
+        super().__init__(message)
+        self.debug_image = debug_image
+
+
 def calculate_iou(bbox1, bbox2):
     x1_1, y1_1, x2_1, y2_1 = bbox1
     x1_2, y1_2, x2_2, y2_2 = bbox2
@@ -241,6 +247,10 @@ class FaceFusionDirectAnonymizer:
                 iou_failed = True
                 if draw_debug_bboxes:
                     print(f"  [DEBUG] IoU filter rejected all faces - will use previous frame")
+                    debug_img = self._draw_debug_visualization(
+                        image, all_detected_bboxes, filtered_bboxes, [], iou_values
+                    )
+                    raise IoUFilterException("IoU filter rejected all faces - use previous frame", debug_img)
 
         result_frame = image.copy()
         bounding_boxes = []
