@@ -20,7 +20,8 @@ face_mask_blur: 0.7
 skip_nsfw: false
 
 iou_filter: true
-iou_threshold: 0.6
+iou_threshold: 0.4
+iou_skip_threshold: 10  
 
 execution_providers:
   - coreml

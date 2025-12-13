@@ -91,7 +91,9 @@ class FaceFusionDirectAnonymizer:
 
         self.iou_filter = config.get('iou_filter', False)
         self.iou_threshold = config.get('iou_threshold', 0.3)
+        self.iou_skip_threshold = config.get('iou_skip_threshold', 10) 
         self.previous_bboxes = []
+        self.frames_since_last_swap = 0
         # other models beside inswapper_128 not tested, but they are available in facefusion oficially
         available_models = ['blendswap_256', 'inswapper_128', 'inswapper_128_fp16',
                            'simswap_256', 'simswap_512_unofficial', 'uniface_256']
@@ -225,7 +227,10 @@ class FaceFusionDirectAnonymizer:
         iou_values = []
 
         iou_failed = False
-        if self.iou_filter and len(self.previous_bboxes) > 0:
+        # prevent freeze
+        skip_iou_check = self.frames_since_last_swap >= self.iou_skip_threshold
+
+        if self.iou_filter and len(self.previous_bboxes) > 0 and not skip_iou_check:
             filtered_faces = []
             current_bboxes = [face.bounding_box.tolist() for face in target_faces]
 
@@ -251,6 +256,8 @@ class FaceFusionDirectAnonymizer:
                         image, all_detected_bboxes, filtered_bboxes, [], iou_values
                     )
                     raise IoUFilterException("IoU filter rejected all faces - use previous frame", debug_img)
+        elif skip_iou_check and draw_debug_bboxes:
+            print(f"  [DEBUG] Skipping IoU filter ({self.frames_since_last_swap} frames since last swap >= {self.iou_skip_threshold})")
 
         result_frame = image.copy()
         bounding_boxes = []
@@ -288,10 +295,13 @@ class FaceFusionDirectAnonymizer:
                 continue
 
         if iou_failed:
+            self.frames_since_last_swap += 1
             raise RuntimeError("IoU filter rejected all faces - use previous frame")
 
+        # swap -> reset counter and update previous bboxes
         if self.iou_filter:
             self.previous_bboxes = bounding_boxes
+            self.frames_since_last_swap = 0
 
         if np.array_equal(result_frame, image):
             raise RuntimeError("FaceFusion returned unchanged image")
