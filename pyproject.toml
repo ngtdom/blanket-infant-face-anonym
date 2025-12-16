@@ -7,10 +7,11 @@ name = "blanket"
 version = "0.1.0"
 description = "BLANKET: Anonymizing Faces in Infant Video Recordings"
 authors = [
-    {name = "Ditmar Hadera"},
-    {name = "Jan Cech"},
-    {name = "Miroslav Purkrabek"},
-    {name = "Matej Hoffmann"},
+    {name = "Ditmar Hadera"},       # Author of the BLANKET paper
+    {name = "Dominik Nguyen"},      # Code development
+    {name = "Jan Cech"},            # Author of the BLANKET paper
+    {name = "Miroslav Purkrabek"},  # Author of the BLANKET paper and code reviews
+    {name = "Matej Hoffmann"},      # Author of the BLANKET paper
 ]
 requires-python = ">=3.9"
 license = {text = "GPL-3.0"}
