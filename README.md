@@ -84,12 +84,12 @@ To run the image anonymization demo:
 2. Run the demo script:
 
 ```bash
-python run_video.py data/000071_segment.mp4
+python run_video.py data/000056_segment.mp4
 #if using uv
-uv run python run_video.py data/000071_segment.mp4
+uv run python run_video.py data/000056_segment.mp4
 # or 
 source .venv/bin/activate
-python run_video.py data/000071_segment.mp4 
+python run_video.py data/000056_segment.mp4 
 
 ```
  To use existing identity run:
